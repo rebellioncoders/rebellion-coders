@@ -24,7 +24,7 @@ export default function SectionHeading({
       </span>
       <h2
         className={`max-w-3xl font-display text-3xl font-bold uppercase leading-[120%] tracking-tight sm:text-4xl lg:text-[2.75rem] ${
-          dark ? 'text-white' : 'text-navy-900'
+          dark ? 'text-[#ffffff]' : 'text-navy-900'
         }`}
       >
         {title}

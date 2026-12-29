@@ -63,7 +63,7 @@ export default function Modal({ open, onClose, title, subtitle, children }: Moda
           transition={{ duration: 0.2 }}
         >
           <div
-            className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />

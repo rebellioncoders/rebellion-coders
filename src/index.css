@@ -4,6 +4,70 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --theme-white: 255 255 255;
+  --theme-slate-50: 248 250 252;
+  --theme-slate-100: 241 245 249;
+  --theme-slate-200: 226 232 240;
+  --theme-slate-300: 203 213 225;
+  --theme-slate-400: 148 163 184;
+  --theme-slate-500: 100 116 139;
+  --theme-slate-600: 71 85 105;
+  --theme-slate-700: 51 65 85;
+  --theme-slate-800: 30 41 59;
+  --theme-slate-900: 15 23 42;
+  --theme-slate-950: 2 6 23;
+  --theme-red-50: 254 242 242;
+  --theme-red-300: 252 165 165;
+  --theme-red-400: 248 113 113;
+  --theme-red-600: 220 38 38;
+  --theme-red-700: 185 28 28;
+  --theme-red-800: 153 27 27;
+  --theme-emerald-50: 236 253 245;
+  --theme-emerald-600: 5 150 105;
+  --theme-emerald-800: 6 95 70;
+  --theme-navy-950: 5 11 22;
+  --theme-navy-900: 11 20 36;
+  --theme-navy-850: 14 26 48;
+  --theme-navy-800: 17 24 39;
+  --theme-ice-50: 248 252 255;
+  --theme-ice-100: 234 245 255;
+  --theme-ice-200: 213 233 250;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --theme-white: 14 26 48;
+  --theme-slate-50: 15 23 42;
+  --theme-slate-100: 30 41 59;
+  --theme-slate-200: 51 65 85;
+  --theme-slate-300: 71 85 105;
+  --theme-slate-400: 148 163 184;
+  --theme-slate-500: 148 163 184;
+  --theme-slate-600: 148 163 184;
+  --theme-slate-700: 203 213 225;
+  --theme-slate-800: 226 232 240;
+  --theme-slate-900: 241 245 249;
+  --theme-slate-950: 248 250 252;
+  --theme-red-50: 69 10 10;
+  --theme-red-300: 252 165 165;
+  --theme-red-400: 248 113 113;
+  --theme-red-600: 248 113 113;
+  --theme-red-700: 252 165 165;
+  --theme-red-800: 254 202 202;
+  --theme-emerald-50: 2 44 34;
+  --theme-emerald-600: 52 211 153;
+  --theme-emerald-800: 167 243 208;
+  --theme-navy-950: 248 250 252;
+  --theme-navy-900: 241 245 249;
+  --theme-navy-850: 226 232 240;
+  --theme-navy-800: 203 213 225;
+  --theme-ice-50: 17 24 39;
+  --theme-ice-100: 11 20 36;
+  --theme-ice-200: 30 41 59;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
@@ -36,7 +100,7 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-glow-sm transition-all duration-300 hover:shadow-glow hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-7 py-3.5 text-sm font-semibold text-[#0b1424] shadow-glow-sm transition-all duration-300 hover:shadow-glow hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {

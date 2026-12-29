@@ -101,7 +101,7 @@ export default function About() {
             {PILLARS.map((pillar, i) => (
               <Reveal key={pillar.title} delay={i * 0.08}>
                 <article className="group flex h-full flex-col gap-4 rounded-2xl border border-royal-600/15 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-brand/50 hover:shadow-glow-sm">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ice-100 text-royal-600 transition-colors duration-300 group-hover:bg-royal-600 group-hover:text-slate-900">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ice-100 text-royal-600 transition-colors duration-300 group-hover:bg-royal-600 group-hover:text-[#0b1424]">
                     <pillar.icon size={20} aria-hidden="true" />
                   </span>
                   <h3 className="font-display text-base font-bold uppercase leading-[120%] text-slate-900">

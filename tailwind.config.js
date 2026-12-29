@@ -4,11 +4,38 @@ export default {
   theme: {
     extend: {
       colors: {
+        white: 'rgb(var(--theme-white) / <alpha-value>)',
+        slate: {
+          50: 'rgb(var(--theme-slate-50) / <alpha-value>)',
+          100: 'rgb(var(--theme-slate-100) / <alpha-value>)',
+          200: 'rgb(var(--theme-slate-200) / <alpha-value>)',
+          300: 'rgb(var(--theme-slate-300) / <alpha-value>)',
+          400: 'rgb(var(--theme-slate-400) / <alpha-value>)',
+          500: 'rgb(var(--theme-slate-500) / <alpha-value>)',
+          600: 'rgb(var(--theme-slate-600) / <alpha-value>)',
+          700: 'rgb(var(--theme-slate-700) / <alpha-value>)',
+          800: 'rgb(var(--theme-slate-800) / <alpha-value>)',
+          900: 'rgb(var(--theme-slate-900) / <alpha-value>)',
+          950: 'rgb(var(--theme-slate-950) / <alpha-value>)',
+        },
+        red: {
+          50: 'rgb(var(--theme-red-50) / <alpha-value>)',
+          300: 'rgb(var(--theme-red-300) / <alpha-value>)',
+          400: 'rgb(var(--theme-red-400) / <alpha-value>)',
+          600: 'rgb(var(--theme-red-600) / <alpha-value>)',
+          700: 'rgb(var(--theme-red-700) / <alpha-value>)',
+          800: 'rgb(var(--theme-red-800) / <alpha-value>)',
+        },
+        emerald: {
+          50: 'rgb(var(--theme-emerald-50) / <alpha-value>)',
+          600: 'rgb(var(--theme-emerald-600) / <alpha-value>)',
+          800: 'rgb(var(--theme-emerald-800) / <alpha-value>)',
+        },
         navy: {
-          950: '#050B16',
-          900: '#0B1424',
-          850: '#0E1A30',
-          800: '#111827',
+          950: 'rgb(var(--theme-navy-950) / <alpha-value>)',
+          900: 'rgb(var(--theme-navy-900) / <alpha-value>)',
+          850: 'rgb(var(--theme-navy-850) / <alpha-value>)',
+          800: 'rgb(var(--theme-navy-800) / <alpha-value>)',
         },
         royal: {
           300: '#BAE6FD',
@@ -22,9 +49,9 @@ export default {
           soft: '#0284C7',
         },
         ice: {
-          50: '#F8FCFF',
-          100: '#EAF5FF',
-          200: '#D5E9FA',
+          50: 'rgb(var(--theme-ice-50) / <alpha-value>)',
+          100: 'rgb(var(--theme-ice-100) / <alpha-value>)',
+          200: 'rgb(var(--theme-ice-200) / <alpha-value>)',
         },
       },
       fontFamily: {

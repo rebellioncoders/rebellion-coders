@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import LogoRc from '@/components/LogoRc';
 import { WHATSAPP_URL } from '@/lib/brand';
 
@@ -19,6 +19,9 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
+  const [isDark, setIsDark] = useState(
+    () => document.documentElement.dataset.theme === 'dark',
+  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +43,27 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncSystemTheme = () => {
+      const savedTheme = localStorage.getItem('rebellioncoders-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') return;
+
+      document.documentElement.dataset.theme = colorScheme.matches ? 'dark' : 'light';
+      setIsDark(colorScheme.matches);
+    };
+
+    colorScheme.addEventListener('change', syncSystemTheme);
+    return () => colorScheme.removeEventListener('change', syncSystemTheme);
+  }, []);
+
   const selectLink = () => setMenuOpen(false);
+  const toggleTheme = () => {
+    const theme = isDark ? 'light' : 'dark';
+    localStorage.setItem('rebellioncoders-theme', theme);
+    document.documentElement.dataset.theme = theme;
+    setIsDark(theme === 'dark');
+  };
 
   return (
     <header
@@ -100,11 +123,19 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            className="rounded-xl border border-cyan-brand/25 bg-cyan-brand/5 p-2.5 text-slate-700 transition hover:border-cyan-brand/50 hover:text-royal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand"
+          >
+            {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+          </button>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-5 py-2.5 text-[13px] font-semibold text-slate-900 shadow-glow-sm transition hover:shadow-glow hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-5 py-2.5 text-[13px] font-semibold text-[#0b1424] shadow-glow-sm transition hover:shadow-glow hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:inline-flex"
           >
             Join Community
           </a>
@@ -150,7 +181,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={selectLink}
-              className="mt-3 flex items-center justify-center rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-5 py-3 text-sm font-semibold text-slate-900 shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="mt-3 flex items-center justify-center rounded-full bg-gradient-to-r from-royal-600 to-cyan-brand px-5 py-3 text-sm font-semibold text-[#0b1424] shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
               Join Community
             </a>
